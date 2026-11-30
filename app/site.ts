@@ -1,0 +1,19 @@
+function httpsUrl(value?: string): URL | undefined {
+  if (!value) return
+  try {
+    const url = new URL(value)
+    if (url.protocol === 'https:' && !url.username && !url.password) return url
+  } catch {
+    return undefined
+  }
+}
+
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
+const configuredUrl = httpsUrl(process.env.FOCUSON_SITE_URL ?? (vercelHost ? 'https://' + vercelHost : undefined))
+export const siteUrl = configuredUrl ? new URL(configuredUrl.origin) : undefined
+export const indexable = !!siteUrl && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production')
+export const macDownloadUrl = httpsUrl(process.env.FOCUSON_MAC_DOWNLOAD_URL)?.href
+export const extensionUrl = httpsUrl(process.env.FOCUSON_EXTENSION_URL)?.href
+
+export const title = 'FocusOn | macOS 집중 타이머와 학습 기록'
+export const description = 'FocusOn은 macOS와 Chrome에서 공부 목표를 정하고, 다른 화면이 이어질 때 포키 알림을 받고, 집중 기록과 학습 노트로 돌아볼 수 있는 학습 앱이에요.'
