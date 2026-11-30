@@ -23,7 +23,7 @@ export default function Home() {
             <span className="hook">공부하다 유튜브 켰죠?</span>
             <h1>딴 데로 샌 순간,<br /><em>포키</em>가 알려줄게요</h1>
             <div className="hero-actions">
-              <a className="btn btn-primary" href="#download">macOS용 다운로드</a>
+              <a className="btn btn-primary" href={macDownloadUrl ?? "#download"}>macOS용 다운로드</a>
               <a className="btn btn-ghost" href="#features">기능 살펴보기</a>
             </div>
             </div>
@@ -192,7 +192,7 @@ export default function Home() {
           </div>
           <div className="foot-col"><b>서비스</b><a href="#features">기능 소개</a><a href="#poki">포키</a><a href="#how">사용 방법</a></div>
           <div className="foot-col"><b>도움말</b><a href="#faq">자주 묻는 질문</a><a href="#privacy">개인정보</a></div>
-          <div className="foot-col"><b>다운로드</b><a href="#download">macOS 앱</a><a href="#download">Chrome 확장</a></div>
+          <div className="foot-col"><b>다운로드</b><a href={macDownloadUrl ?? "#download"}>macOS 앱</a><a href={extensionUrl ?? "#download"}>Chrome 확장</a></div>
         </div>
         <div className="foot-bottom">
           <span>© 2026 What a move · FocusOn</span>
