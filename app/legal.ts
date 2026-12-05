@@ -5,7 +5,7 @@ export type LegalSection = { heading: string; items: string[] }
 export type LegalPart = { title: string; summary: string; sections: LegalSection[] }
 export type LegalDoc = { title: string; effective: string; parts: LegalPart[] }
 
-export const CONTACT = { name: '허재원', email: '{{연락 이메일}}' }
+export const CONTACT = { name: '허재원', email: 'ja2x0n09@gmail.com' }
 
 export const privacy: LegalDoc = {
   title: '개인정보 처리방침',
