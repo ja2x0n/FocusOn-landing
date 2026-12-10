@@ -5,7 +5,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
     <>
       <header id="header" className="legal-header">
         <div className="wrap nav">
-          <a href="/"><img src="/assets/focuson-logo.png" alt="FocusOn 홈" /></a>
+          <a href="/"><img src="/assets/focuson-logo.webp" alt="FocusOn 홈" width={136} height={45} /></a>
           <nav className="legal-nav" aria-label="약관">
             <a href="/terms" aria-current={doc.title === '서비스 이용약관' ? 'page' : undefined}>이용약관</a>
             <a href="/privacy" aria-current={doc.title === '개인정보 처리방침' ? 'page' : undefined}>개인정보 처리방침</a>

@@ -211,9 +211,9 @@
 
 /* 다크용 로고: 'Focus' 글자만 밝힌 파생 이미지 (원본 에셋은 그대로) */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) img[src$="focuson-logo.png"] { content: url("assets/focuson-logo-dark.png"); }
+  :root:not([data-theme="light"]) img[src$="focuson-logo.webp"] { content: url("assets/focuson-logo-dark.webp"); }
 }
-:root[data-theme="dark"] img[src$="focuson-logo.png"] { content: url("assets/focuson-logo-dark.png"); }
+:root[data-theme="dark"] img[src$="focuson-logo.webp"] { content: url("assets/focuson-logo-dark.webp"); }
 
 /* 큰 창·전체화면에서는 UI 전체를 키움 (글자·여백·포키가 같이 커짐) */
 @media (min-width: 1600px) and (min-height: 940px) { :root { --ui-scale: 1.15; } }
@@ -369,7 +369,7 @@ dialog { background: var(--raised); color: var(--ink); }
 .profile { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; }
 .profile-avatar { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 50%; background: var(--field); border: 1.5px solid var(--line); font-size: 14px; font-weight: 700; }
 /* 프로필 사진: 포키 얼굴 둥근 부분 (이니셜 글자는 화면에 안 보이고 데이터로만 남음) */
-.profile-avatar, .avatar { overflow: hidden; background: var(--gold-soft) url("assets/poki-floating-logo-base-v1.png") 50% 62% / 165% no-repeat; color: transparent; font-size: 0; }
+.profile-avatar, .avatar { overflow: hidden; background: var(--gold-soft) url("assets/poki-floating-logo-base-v1.webp") 50% 62% / 165% no-repeat; color: transparent; font-size: 0; }
 .profile-name { overflow: hidden; font-size: 14px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .profile-sub { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
 
