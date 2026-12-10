@@ -7,7 +7,7 @@ export default function Home() {
 
     <header id="header">
       <div className="wrap nav">
-        <a href="#top"><img src="assets/focuson-logo.png" alt="FocusOn" /></a>
+        <a href="#top"><img src="assets/focuson-logo.webp" alt="FocusOn" width={136} height={45} /></a>
         <nav className="nav-links" aria-label="주요 메뉴">
           <a href="#features">기능 소개</a><a href="#poki">포키</a><a href="#how">사용 방법</a><a href="#faq">자주 묻는 질문</a>
           <a className="btn btn-primary" href="#download">다운로드</a>
@@ -31,7 +31,7 @@ export default function Home() {
             <div className="stage reveal" id="stage">
               <div className="chip c1"><span className="dot">◷</span><div><b>집중 24:13</b><span>스택 · 큐 구현</span></div></div>
               <div className="chip c2"><span className="dot">✓</span><div><b>목표 활동 82%</b><span>오늘 집중 기록</span></div></div>
-              <div className="chip c3"><img className="app" src="assets/focuson-app-icon.png" alt="" /><div><b>FocusOn</b><span>다른 화면이 1분 넘게 이어지고 있어요</span></div></div>
+              <div className="chip c3"><img className="app" src="assets/focuson-app-icon.webp" alt="" width={36} height={36} /><div><b>FocusOn</b><span>다른 화면이 1분 넘게 이어지고 있어요</span></div></div>
               <div className="browser" aria-label="유튜브를 보다 포키가 나타난 화면 예시">
                 <div className="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span className="url">youtube.com/watch</span></div>
                 <div className="scene" aria-hidden="true">
@@ -39,7 +39,7 @@ export default function Home() {
                   <div className="side"><i></i><i></i><i></i><i></i></div>
                   <div className="lines"><i style={{ width: '62%' }}></i><i style={{ width: '38%' }}></i></div>
                   <div className="dim"></div>
-                  <img className="sign" src="assets/poki-active-sign-1.webp" alt="" />
+                  <img className="sign" src="assets/poki-active-sign-1.webp" alt="" width={400} height={200} fetchPriority="high" />
                 </div>
               </div>
             </div>
@@ -71,7 +71,7 @@ export default function Home() {
             <article className="tile reveal">
               <span className="kicker">포키 알림</span>
               <h3>딴짓이 이어지면<br />고개를 내밀어요</h3>
-              <img className="poki-sign" src="assets/poki-normal-sign-1.webp" alt="" />
+              <img className="poki-sign" src="assets/poki-normal-sign-1.webp" alt="" width={316} height={158} loading="lazy" decoding="async" />
             </article>
             <article className="tile wide reveal">
               <span className="kicker">집중 리포트</span>
@@ -99,7 +99,7 @@ export default function Home() {
             <p className="level-note" id="level-note"><b>1분 넘게</b> 다른 화면이 이어지면 고개를 내밀고, 반복되면 화면이 흐려져요.</p>
           </div>
           <div className="demo reveal" aria-live="polite">
-            <img id="demo-poki" src="assets/poki-normal-sign-1.webp" alt="팻말을 든 포키" />
+            <img id="demo-poki" src="assets/poki-normal-sign-1.webp" alt="팻말을 든 포키" width={464} height={232} loading="lazy" decoding="async" />
           </div>
         </div>
       </section>
@@ -111,10 +111,10 @@ export default function Home() {
             <h2 className="title">할 일 세 개, 집중 한 번,<br /><em>복습 노트</em> 한 장</h2>
           </div>
           <div className="steps">
-            <div className="step reveal"><div><small>STEP 01</small><h3>할 일 고르기</h3></div><img src="assets/poki-main-planning.png" alt="" /></div>
-            <div className="step reveal"><div><small>STEP 02</small><h3>집중 시작</h3></div><img src="assets/poki-floating-master-v3.png" alt="" /></div>
-            <div className="step reveal"><div><small>STEP 03</small><h3>포키와 함께</h3></div><img src="assets/poki-floating-curious-v8.png" alt="" /></div>
-            <div className="step reveal"><div><small>STEP 04</small><h3>돌아보기</h3></div><img src="assets/poki-records-journal.png" alt="" /></div>
+            <div className="step reveal"><div><small>STEP 01</small><h3>할 일 고르기</h3></div><img src="assets/poki-main-planning.webp" alt="" width={96} height={96} loading="lazy" decoding="async" /></div>
+            <div className="step reveal"><div><small>STEP 02</small><h3>집중 시작</h3></div><img src="assets/poki-floating-master-v3.webp" alt="" width={96} height={96} loading="lazy" decoding="async" /></div>
+            <div className="step reveal"><div><small>STEP 03</small><h3>포키와 함께</h3></div><img src="assets/poki-floating-curious-v8.webp" alt="" width={96} height={96} loading="lazy" decoding="async" /></div>
+            <div className="step reveal"><div><small>STEP 04</small><h3>돌아보기</h3></div><img src="assets/poki-records-journal.webp" alt="" width={96} height={96} loading="lazy" decoding="async" /></div>
           </div>
         </div>
       </section>
@@ -126,7 +126,7 @@ export default function Home() {
               <span className="tag">기록</span>
               <h2 className="title">공부한 흔적이<br />차곡차곡 쌓여요</h2>
             </div>
-            <img src="assets/poki-records-pointing.png" alt="" />
+            <img src="assets/poki-records-pointing.webp" alt="" width={150} height={150} loading="lazy" decoding="async" />
           </div>
           <div className="features">
             <div className="feature reveal"><span className="num">01</span><h3>집중 달력</h3><p>날짜별 공부 시간과 목표 달성, 연속 기록</p></div>
@@ -144,7 +144,7 @@ export default function Home() {
           <div>
             <span className="tag">개인정보</span>
             <h2 className="title">공부에 필요한<br />만큼만 봐요</h2>
-            <img className="privacy-poki" src="assets/poki-settings-gear.png" alt="" />
+            <img className="privacy-poki" src="assets/poki-settings-gear.webp" alt="" width={180} height={180} loading="lazy" decoding="async" />
           </div>
           <ul className="promise">
             <li className="reveal"><b>01</b><div><strong>원본은 저장하지 않아요</strong><span>화면 캡처와 카메라 영상은 판단에만 써요</span></div></li>
@@ -172,7 +172,7 @@ export default function Home() {
 
       <section id="download">
         <div className="wrap download">
-          <img className="app-icon reveal" src="assets/focuson-app-icon.png" alt="FocusOn 앱 아이콘" />
+          <img className="app-icon reveal" src="assets/focuson-app-icon.webp" alt="FocusOn 앱 아이콘" width={160} height={160} loading="lazy" decoding="async" />
           <h2>오늘의 집중,<br /><em>포키</em>와 시작해 볼까요?</h2>
           <div className="actions">
             <a className="btn btn-primary" href={macDownloadUrl ?? "#download"}>macOS용 다운로드</a>
@@ -187,7 +187,7 @@ export default function Home() {
       <div className="wrap">
         <div className="foot-top">
           <div className="foot-brand">
-            <img src="assets/focuson-logo.png" alt="FocusOn" />
+            <img src="assets/focuson-logo.webp" alt="FocusOn" width={120} height={40} loading="lazy" decoding="async" />
             <p>딴 데로 샌 순간을 알려 주는<br />macOS 학습 메이트</p>
           </div>
           <div className="foot-col"><b>서비스</b><a href="#features">기능 소개</a><a href="#poki">포키</a><a href="#how">사용 방법</a></div>

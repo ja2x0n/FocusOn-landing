@@ -1,9 +1,8 @@
 
-      @font-face { font-family: Paperlogy; src: url("assets/fonts/Paperlogy-4Regular.ttf"); font-weight: 400; }
-      @font-face { font-family: Paperlogy; src: url("assets/fonts/Paperlogy-5Medium.ttf"); font-weight: 500; }
-      @font-face { font-family: Paperlogy; src: url("assets/fonts/Paperlogy-6SemiBold.ttf"); font-weight: 600; }
-      @font-face { font-family: Paperlogy; src: url("assets/fonts/Paperlogy-7Bold.ttf"); font-weight: 700; }
-      @font-face { font-family: Paperlogy; src: url("assets/fonts/Paperlogy-8ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: Paperlogy; src: url("assets/fonts/Paperlogy-4Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+      @font-face { font-family: Paperlogy; src: url("assets/fonts/Paperlogy-6SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+      @font-face { font-family: Paperlogy; src: url("assets/fonts/Paperlogy-7Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+      @font-face { font-family: Paperlogy; src: url("assets/fonts/Paperlogy-8ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 
       :root { --font: Paperlogy, "Apple SD Gothic Neo", sans-serif; }
 
@@ -19,7 +18,7 @@
       header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
       header.is-scrolled { border-bottom-color: var(--line); }
       .nav { display: flex; align-items: center; justify-content: space-between; height: 92px; }
-      .nav img { width: 136px; display: block; }
+      .nav img { width: 136px; height: auto; display: block; }
       .nav-links { display: flex; align-items: center; gap: 32px; }
       .nav-links a:not(.btn) { font-size: 16px; font-weight: 600; text-decoration: none; }
       .nav-links a:not(.btn):hover { color: var(--brand); }
@@ -57,7 +56,7 @@
       .scene .lines { grid-column: 1; display: grid; gap: 10px; }
       .scene .lines i { height: 14px; }
       .scene .dim { position: absolute; inset: 0; background: color-mix(in srgb, var(--surface) 50%, transparent); backdrop-filter: blur(5px); }
-      .scene .sign { position: absolute; left: 50%; bottom: -4px; width: 400px; max-width: 80%; transform: translate(-50%, 50px); opacity: 0; transition: transform .8s var(--ease-pop) .35s, opacity .5s ease .35s; }
+      .scene .sign { position: absolute; left: 50%; bottom: -4px; width: 400px; max-width: 80%; height: auto; transform: translate(-50%, 50px); opacity: 0; transition: transform .8s var(--ease-pop) .35s, opacity .5s ease .35s; }
       .stage.is-in .sign { transform: translate(-50%, 0); opacity: 1; }
       /* 화면 밖에 떠 있는 상태 카드 */
       .chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 18px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .08); text-align: left; animation: bob 4s ease-in-out infinite; }
@@ -92,7 +91,7 @@
       .judge b { font-weight: 700; }
       .judge .off { color: var(--brand); } .judge .hold { color: var(--muted); }
 
-      .tile .poki-sign { position: absolute; left: 50%; bottom: -4px; width: 82%; transform: translateX(-50%); }
+      .tile .poki-sign { position: absolute; left: 50%; bottom: -4px; width: 82%; height: auto; transform: translateX(-50%); }
 
       .report { right: 34px; bottom: 34px; width: 360px; padding: 22px; }
       .report .rate { display: flex; align-items: baseline; gap: 8px; }
@@ -116,7 +115,7 @@
       .level-note { margin: 24px 0 0; font-size: 17px; line-height: 1.65; }
       .level-note b { color: var(--brand); }
       .demo { position: relative; height: 380px; border: 1px solid var(--line); border-radius: 32px; overflow: hidden; }
-      .demo img { position: absolute; left: 50%; bottom: -4px; width: 78%; max-height: 92%; object-fit: contain; object-position: bottom; transform: translateX(-50%); }
+      .demo img { position: absolute; left: 50%; bottom: -4px; width: 78%; height: auto; max-height: 92%; object-fit: contain; object-position: bottom; transform: translateX(-50%); }
 
       /* 사용 단계 */
       .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 56px; }
@@ -128,7 +127,7 @@
 
       /* 기록 기능 */
       .split-head { display: flex; justify-content: space-between; align-items: flex-end; }
-      .split-head img { width: 150px; }
+      .split-head img { width: 150px; height: auto; }
       .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 48px; margin-top: 56px; }
       .feature { padding-top: 28px; border-top: 2px solid var(--ink); }
       .feature .num { display: block; color: var(--gold); font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
@@ -137,7 +136,7 @@
 
       /* 개인정보 */
       .privacy-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
-      .privacy-poki { width: 180px; margin-top: 40px; }
+      .privacy-poki { width: 180px; height: auto; margin-top: 40px; }
       .promise { margin: 0; padding: 0; list-style: none; }
       .promise li { display: flex; gap: 28px; padding: 32px 0; border-bottom: 1px solid var(--line); }
       .promise li:first-child { border-top: 2px solid var(--ink); }
@@ -168,7 +167,7 @@
       /* 푸터: 메뉴 + 저작권 한 줄 */
       footer { margin-top: 180px; padding: 56px 0 0; border-top: 1px solid var(--line); }
       .foot-top { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 40px; }
-      .foot-brand img { width: 120px; }
+      .foot-brand img { width: 120px; height: auto; }
       .foot-brand p { margin: 14px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
       .foot-col b { display: block; font-size: 15px; }
       .foot-col a { display: block; margin-top: 12px; color: var(--muted); font-size: 15px; text-decoration: none; transition: color .2s ease; }
