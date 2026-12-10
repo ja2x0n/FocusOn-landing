@@ -196,15 +196,11 @@ export default function Home() {
         </div>
         <div className="foot-bottom">
           <span>© 2026 What a move · FocusOn</span>
-          <nav aria-label="약관"><button type="button" data-doc="terms">이용약관</button><button type="button" data-doc="privacy"><b>개인정보처리방침</b></button></nav>
+          <nav aria-label="약관"><a href="/terms">이용약관</a><a href="/privacy"><b>개인정보처리방침</b></a></nav>
         </div>
       </div>
     </footer>
 
-    <dialog className="doc-modal" id="doc-modal" aria-labelledby="doc-title">
-      <div className="doc-head"><h2 id="doc-title"></h2><button className="doc-close" type="button" aria-label="닫기">×</button></div>
-      <div className="doc-body" id="doc-body"></div>
-    </dialog>
     <Script src="/landing.js" strategy="afterInteractive" />
     </>
   )
