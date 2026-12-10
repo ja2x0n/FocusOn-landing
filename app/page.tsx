@@ -28,7 +28,7 @@ export default function Home() {
             </div>
             </div>
 
-            <div className="stage reveal" id="stage">
+            <div className="stage" id="stage">
               <div className="chip c1"><span className="dot">◷</span><div><b>집중 24:13</b><span>스택 · 큐 구현</span></div></div>
               <div className="chip c2"><span className="dot">✓</span><div><b>목표 활동 82%</b><span>오늘 집중 기록</span></div></div>
               <div className="chip c3"><img className="app" src="assets/focuson-app-icon.webp" alt="" width={36} height={36} /><div><b>FocusOn</b><span>다른 화면이 1분 넘게 이어지고 있어요</span></div></div>
