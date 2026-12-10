@@ -56,8 +56,8 @@
       .scene .lines { grid-column: 1; display: grid; gap: 10px; }
       .scene .lines i { height: 14px; }
       .scene .dim { position: absolute; inset: 0; background: color-mix(in srgb, var(--surface) 50%, transparent); backdrop-filter: blur(5px); }
-      .scene .sign { position: absolute; left: 50%; bottom: -4px; width: 400px; max-width: 80%; height: auto; transform: translate(-50%, 50px); opacity: 0; transition: transform .8s var(--ease-pop) .35s, opacity .5s ease .35s; }
-      .stage.is-in .sign { transform: translate(-50%, 0); opacity: 1; }
+      @keyframes sign-rise { from { transform: translate(-50%, 36px); } to { transform: translate(-50%, 0); } }
+      .scene .sign { position: absolute; left: 50%; bottom: -4px; width: 400px; max-width: 80%; height: auto; animation: sign-rise .7s var(--ease-pop) both; }
       /* 화면 밖에 떠 있는 상태 카드 */
       .chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 18px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .08); text-align: left; animation: bob 4s ease-in-out infinite; }
       .chip b { display: block; font-size: 15px; }
@@ -200,8 +200,9 @@
       .doc-sec li::before { position: absolute; left: 0; top: .75em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); content: ""; }
       .doc-sec li + li { margin-top: 6px; }
 
-      /* 가벼운 움직임: 튀지 않게 스르륵 */
-      .hero-card > div > * { animation: rise-in .7s var(--ease-pop) both; }
+      /* 가벼운 움직임: 튀지 않게 스르륵 (히어로는 첫 페인트 LCP 차단 방지를 위해 opacity: 1 유지) */
+      @keyframes hero-rise { from { transform: translateY(10px); } to { transform: translateY(0); } }
+      .hero-card > div > * { animation: hero-rise .6s var(--ease-pop) both; }
       .hero-card > div > *:nth-child(2) { animation-delay: .08s; }
       .hero-card > div > *:nth-child(3) { animation-delay: .16s; }
       .tile, .step, .feature { transition: transform .3s var(--ease-pop), border-color .3s ease; }
@@ -247,4 +248,4 @@
           .foot-brand { grid-column: 1 / -1; }
         .download .actions { flex-direction: column; align-items: stretch; max-width: 320px; margin-inline: auto; }
       }
-      @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .chip, .download .app-icon, .privacy-poki, .split-head img, .hero-card > div > * { animation: none; } .reveal.is-in .report .flow { animation: none; } html { scroll-behavior: auto; } .scene .sign { opacity: 1; transform: translate(-50%, 0); } }
+      @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .chip, .download .app-icon, .privacy-poki, .split-head img, .hero-card > div > * { animation: none; } .reveal.is-in .report .flow { animation: none; } html { scroll-behavior: auto; } .scene .sign { animation: none; transform: translate(-50%, 0); } }
