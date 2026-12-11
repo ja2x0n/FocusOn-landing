@@ -19,9 +19,9 @@ pnpm dev
 | --- | --- |
 | `FOCUSON_SITE_URL` | 최종 공개 주소. 비워 두면 Vercel의 `VERCEL_PROJECT_PRODUCTION_URL`을 사용합니다. |
 | `FOCUSON_MAC_DOWNLOAD_URL` | 검증한 macOS 설치 파일 HTTPS 주소 |
-| `FOCUSON_EXTENSION_URL` | 공개 Chrome 웹 스토어 또는 공식 설치 안내 HTTPS 주소 |
+| `FOCUSON_EXTENSION_URL` | 공식 Chrome 확장 ZIP 파일 HTTPS 주소 |
 
-환경 변수는 빌드 시점에 적용됩니다. Preview와 공개 주소가 없는 빌드는 검색 제외로 생성합니다. 설치 주소가 비어 있으면 디자인 시안의 다운로드 앵커가 유지됩니다. 공개 전에 설치 링크와 시안에서 옮긴 약관·개인정보 안내 내용을 확인합니다.
+환경 변수는 빌드 시점에 적용됩니다. Preview와 공개 주소가 없는 빌드는 검색 제외로 생성합니다. 환경 변수를 비워 두면 프로젝트의 기존 GitHub 릴리스 파일을 사용합니다. 설정한 URL이 유효하지 않으면 다운로드 안내에 준비 중 상태를 표시합니다. 공개 전에 설치 링크와 시안에서 옮긴 약관·개인정보 안내 내용을 확인합니다.
 
 시안과 같은 결과를 얻도록 `FocusOn-design/landing.html`의 화면 구조와 스타일, 동작 스크립트 및 참조 이미지를 옮겼습니다. 디자인 원본의 스타일·이미지는 변환하거나 재압축하지 않습니다.
 

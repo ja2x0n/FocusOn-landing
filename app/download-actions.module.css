@@ -1,0 +1,29 @@
+.trigger {
+  font: inherit;
+  cursor: pointer;
+}
+.trigger:not([class*="btn"]) {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+}
+.dialog {
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 1rem;
+  color: var(--ink);
+  background: var(--raised);
+  line-height: 1.6;
+}
+.dialog:modal { overscroll-behavior: contain; }
+.dialog::backdrop { background: var(--scrim); overflow: hidden; overscroll-behavior: contain; }
+.dialog h2 { font-size: 1.3rem; margin: 0 0 1rem; }
+.dialog ol { padding-left: 1.5rem; }
+.dialog li + li { margin-top: .5rem; }
+.dialog form { margin-top: 1rem; }
+.download { color: var(--brand); text-decoration: underline; }
+.close { font: inherit; cursor: pointer; padding: .4rem 1rem; }

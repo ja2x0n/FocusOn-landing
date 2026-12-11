@@ -170,8 +170,8 @@
       .foot-brand img { width: 120px; height: auto; }
       .foot-brand p { margin: 14px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
       .foot-col b { display: block; font-size: 15px; }
-      .foot-col a { display: block; margin-top: 12px; color: var(--muted); font-size: 15px; text-decoration: none; transition: color .2s ease; }
-      .foot-col a:hover { color: var(--brand); }
+      .foot-col a, .foot-col .foot-download-trigger { display: block; margin-top: 12px; color: var(--muted); font-size: 15px; text-decoration: none; transition: color .2s ease; }
+      .foot-col a:hover, .foot-col .foot-download-trigger:hover { color: var(--brand); }
       .foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 44px 0 0; padding: 22px 0 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
       .foot-bottom nav { display: flex; gap: 20px; }
       .foot-bottom nav a { color: var(--muted); font-size: 14px; text-decoration: none; transition: color .2s ease; }
