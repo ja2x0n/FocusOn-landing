@@ -9,7 +9,7 @@ export const CONTACT = { name: '허재원', email: 'ja2x0n09@gmail.com' }
 
 export const privacy: LegalDoc = {
   title: '개인정보 처리방침',
-  effective: '2026년 12월 5일',
+  effective: '2026년 12월 17일',
   parts: [
     {
       title: '처리하는 정보와 목적',
@@ -80,7 +80,7 @@ export const privacy: LegalDoc = {
 
 export const terms: LegalDoc = {
   title: '서비스 이용약관',
-  effective: '2026년 12월 5일',
+  effective: '2026년 12월 17일',
   parts: [
     {
       title: '서비스 이용약관',
