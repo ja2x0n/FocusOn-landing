@@ -1,0 +1,13 @@
+.code {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .88em;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.list strong { word-break: keep-all; text-wrap: balance; }
+.list span { word-break: keep-all; text-wrap: pretty; line-height: 1.7; }
+.link { color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
