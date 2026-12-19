@@ -2,6 +2,7 @@ import Script from 'next/script'
 import { ExtensionInstallTrigger, MacDownloadLink } from './download-actions'
 import { LandingDemo, OpenBetaBadge } from './landing-promo'
 import { extensionUrl, macDownloadUrl } from './site'
+import guide from './extension-guide.module.css'
 
 export default function Home() {
   return (
@@ -11,7 +12,7 @@ export default function Home() {
       <div className="wrap nav">
         <a href="#top"><img src="assets/focuson-logo.webp" alt="FocusOn" width={136} height={45} /></a>
         <nav className="nav-links" aria-label="주요 메뉴">
-          <a href="#features">기능 소개</a><a href="#poki">포키</a><a href="#how">사용 방법</a><a href="#faq">자주 묻는 질문</a>
+          <a href="#features">기능 소개</a><a href="#poki">포키</a><a href="#how">사용 방법</a><a href="#extension">확장 설치</a><a href="#faq">자주 묻는 질문</a>
           <a className="btn btn-primary" href="#download">다운로드</a>
         </nav>
       </div>
@@ -170,7 +171,26 @@ export default function Home() {
             <details><summary>AI가 잘못 판단하면요?</summary><div className="answer"><p>포키가 나왔을 때 「이것도 공부야」를 누르면 바로 알려 줄 수 있어요.</p></div></details>
             <details><summary>화면이나 카메라 영상이 저장되나요?</summary><div className="answer"><p>원본은 저장하지 않아요. 판단에 필요한 정보만 쓰고, 카메라는 동의한 경우에만 켜져요.</p></div></details>
             <details><summary>어떤 환경에서 쓸 수 있나요?</summary><div className="answer"><p>Apple 실리콘(M1 이상) Mac과 Chrome에서 쓸 수 있어요. Google 계정으로 로그인해요.</p></div></details>
+            <details><summary>Chrome 확장은 왜 개발자 모드로 설치하나요?</summary><div className="answer"><p>아직 Chrome 웹 스토어에 등록하기 전이라서, 내려받은 폴더를 직접 불러와요. 한 번 불러오면 Chrome을 껐다 켜도 그대로 쓸 수 있어요.</p></div></details>
+            <details><summary>확장 프로그램이 꺼졌어요</summary><div className="answer"><p>압축을 푼 폴더를 지우거나 옮기면 꺼져요. 폴더를 원래 자리로 돌려놓거나, 새로 압축을 풀어 <code className={guide.code}>chrome://extensions</code>에서 다시 불러와 주세요.</p></div></details>
           </div>
+        </div>
+      </section>
+
+      <section id="extension">
+        <div className="wrap faq-grid">
+          <div>
+            <span className="tag">Chrome 확장 설치</span>
+            <h2 className="title">여섯 단계로<br />Chrome에 연결해요</h2>
+          </div>
+          <ol className={`promise ${guide.list}`}>
+            <li className="reveal"><b>01</b><div><strong>확장 파일 받기</strong><span>{extensionUrl ? <a className={guide.link} href={extensionUrl}>focuson-extension.zip</a> : <code className={guide.code}>focuson-extension.zip</code>}을 받아요.</span></div></li>
+            <li className="reveal"><b>02</b><div><strong>압축 풀기</strong><span>받은 파일을 두 번 누르면 <code className={guide.code}>focuson-extension</code> 폴더가 생겨요. 이 폴더는 지우거나 옮기지 말고 계속 두세요. 폴더가 사라지면 확장 프로그램도 꺼져요.</span></div></li>
+            <li className="reveal"><b>03</b><div><strong>확장 프로그램 페이지 열기</strong><span>Chrome 주소창에 <code className={guide.code}>chrome://extensions</code>를 입력하고 Enter를 눌러요.</span></div></li>
+            <li className="reveal"><b>04</b><div><strong>개발자 모드 켜기</strong><span>페이지 오른쪽 위의 <code className={guide.code}>개발자 모드</code> 스위치를 켜요. 그러면 왼쪽 위에 새 버튼이 나타나요.</span></div></li>
+            <li className="reveal"><b>05</b><div><strong>폴더 불러오기</strong><span><code className={guide.code}>압축해제된 확장 프로그램을 로드합니다</code>를 누르고, 2단계에서 만든 <code className={guide.code}>focuson-extension</code> 폴더를 골라요. 목록에 FocusOn이 보이면 설치가 끝난 거예요.</span></div></li>
+            <li className="reveal"><b>06</b><div><strong>앱과 연결하기</strong><span>Chrome 오른쪽 위의 퍼즐 모양 아이콘에서 FocusOn을 고정해 두고, 그 아이콘을 눌러 FocusOn 앱 온보딩에 나온 연결 코드를 입력해요.</span></div></li>
+          </ol>
         </div>
       </section>
 
