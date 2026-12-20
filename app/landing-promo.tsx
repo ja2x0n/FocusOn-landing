@@ -1,9 +1,5 @@
 import styles from './landing-promo.module.css'
 
-export function OpenBetaBadge() {
-  return <span className={styles.badge}>오픈 베타 기간 무료</span>
-}
-
 export function LandingDemo() {
   return (
     <section id="demo" className={styles.section}>
