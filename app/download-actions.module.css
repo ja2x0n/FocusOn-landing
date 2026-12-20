@@ -26,4 +26,5 @@
 .dialog li + li { margin-top: .5rem; }
 .dialog form { margin-top: 1rem; }
 .download { color: var(--brand); text-decoration: underline; }
+.warn { margin: 1rem 0 0; padding: .6rem .8rem; border-radius: .6rem; background: var(--gold-soft); font-weight: 600; }
 .close { font: inherit; cursor: pointer; padding: .4rem 1rem; }

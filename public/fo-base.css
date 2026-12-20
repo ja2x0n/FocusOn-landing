@@ -209,11 +209,14 @@
   --chrome-on-blue: #202124;
 }
 
-/* 다크용 로고: 'Focus' 글자만 밝힌 파생 이미지 (원본 에셋은 그대로) */
+/* 다크용 로고: 라이트·다크 <img>를 둘 다 두고 CSS로 하나만 보여 줌 (Firefox 포함 모든 브라우저) */
+img.fo-logo-dark { display: none !important; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) img[src$="focuson-logo.webp"] { content: url("assets/focuson-logo-dark.webp"); }
+  :root:not([data-theme="light"]) img.fo-logo-light { display: none !important; }
+  :root:not([data-theme="light"]) img.fo-logo-dark { display: block !important; }
 }
-:root[data-theme="dark"] img[src$="focuson-logo.webp"] { content: url("assets/focuson-logo-dark.webp"); }
+:root[data-theme="dark"] img.fo-logo-light { display: none !important; }
+:root[data-theme="dark"] img.fo-logo-dark { display: block !important; }
 
 /* 큰 창·전체화면에서는 UI 전체를 키움 (글자·여백·포키가 같이 커짐) */
 @media (min-width: 1600px) and (min-height: 940px) { :root { --ui-scale: 1.15; } }
