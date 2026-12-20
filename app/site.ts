@@ -12,9 +12,9 @@ const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
 const configuredUrl = httpsUrl(process.env.FOCUSON_SITE_URL ?? (vercelHost ? 'https://' + vercelHost : undefined))
 export const siteUrl = configuredUrl ? new URL(configuredUrl.origin) : undefined
 export const indexable = !!siteUrl && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production')
-// 기본값은 GitHub 릴리즈 v0.1.1 파일. 새 버전은 환경 변수나 이 주소를 바꾼다.
-const RELEASE = 'https://github.com/What-a-move/FocusOn/releases/download/v0.1.1/'
-export const macDownloadUrl = httpsUrl(process.env.FOCUSON_MAC_DOWNLOAD_URL || RELEASE + 'FocusOn-0.1.1-arm64.dmg')?.href
+// 기본값은 GitHub 릴리즈 v0.1.2 파일. 새 버전은 환경 변수나 이 주소를 바꾼다.
+const RELEASE = 'https://github.com/What-a-move/FocusOn/releases/download/v0.1.2/'
+export const macDownloadUrl = httpsUrl(process.env.FOCUSON_MAC_DOWNLOAD_URL || RELEASE + 'FocusOn-0.1.2-arm64.dmg')?.href
 export const extensionUrl = httpsUrl(process.env.FOCUSON_EXTENSION_URL || RELEASE + 'focuson-extension.zip')?.href
 
 export const title = 'FocusOn | macOS 집중 타이머와 학습 기록'
