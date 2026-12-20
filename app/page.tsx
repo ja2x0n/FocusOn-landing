@@ -1,6 +1,6 @@
 import Script from 'next/script'
 import { ExtensionInstallTrigger, MacDownloadLink } from './download-actions'
-import { LandingDemo, OpenBetaBadge } from './landing-promo'
+import { LandingDemo } from './landing-promo'
 import { extensionUrl, macDownloadUrl } from './site'
 import guide from './extension-guide.module.css'
 
@@ -178,12 +178,12 @@ export default function Home() {
       </section>
 
       <section id="extension">
-        <div className="wrap faq-grid">
-          <div>
+        <div className="wrap">
+          <div className="center">
             <span className="tag">Chrome 확장 설치</span>
-            <h2 className="title">여섯 단계로<br />Chrome에 연결해요</h2>
+            <h2 className="title">여섯 단계로 Chrome에 연결해요</h2>
           </div>
-          <ol className={`promise ${guide.list}`}>
+          <ol className={guide.grid}>
             <li className="reveal"><b>01</b><div><strong>확장 파일 받기</strong><span>{extensionUrl ? <a className={guide.link} href={extensionUrl}>focuson-extension.zip</a> : <code className={guide.code}>focuson-extension.zip</code>}을 받아요.</span></div></li>
             <li className="reveal"><b>02</b><div><strong>압축 풀기</strong><span>받은 파일을 두 번 누르면 <code className={guide.code}>focuson-extension</code> 폴더가 생겨요. 이 폴더는 지우거나 옮기지 말고 계속 두세요. 폴더가 사라지면 확장 프로그램도 꺼져요.</span></div></li>
             <li className="reveal"><b>03</b><div><strong>확장 프로그램 페이지 열기</strong><span>Chrome 주소창에 <code className={guide.code}>chrome://extensions</code>를 입력하고 Enter를 눌러요.</span></div></li>
@@ -203,7 +203,6 @@ export default function Home() {
             <ExtensionInstallTrigger className="btn btn-ghost" href={extensionUrl} />
           </div>
           <p className="note">Apple 실리콘 Mac · Google 계정 필요</p>
-          <OpenBetaBadge />
         </div>
       </section>
     </main>
