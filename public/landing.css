@@ -1,10 +1,8 @@
 
-      @font-face { font-family: Paperlogy; src: url("assets/fonts/Paperlogy-4Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-      @font-face { font-family: Paperlogy; src: url("assets/fonts/Paperlogy-6SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-      @font-face { font-family: Paperlogy; src: url("assets/fonts/Paperlogy-7Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-      @font-face { font-family: Paperlogy; src: url("assets/fonts/Paperlogy-8ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+      /* SUIT 서브셋. OFL 예약 이름이라 수정본은 다른 이름을 쓴다 (scripts/subset-fonts.py) */
+      @font-face { font-family: "FocusOn Sans"; src: url("assets/fonts/FocusOnSans-Variable.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
 
-      :root { --font: Paperlogy, "Apple SD Gothic Neo", sans-serif; }
+      :root { --font: "FocusOn Sans", "Apple SD Gothic Neo", sans-serif; }
 
       body { zoom: 1; background: var(--surface); font-family: var(--font); }
       html { scroll-behavior: smooth; }
@@ -141,7 +139,7 @@
       .promise { margin: 0; padding: 0; list-style: none; }
       .promise li { display: flex; gap: 28px; padding: 32px 0; border-bottom: 1px solid var(--line); }
       .promise li:first-child { border-top: 2px solid var(--ink); }
-      .promise b { color: var(--gold); font-size: 28px; font-weight: 800; line-height: 1.1; }
+      .promise b { color: var(--gold); font-size: 28px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
       .promise strong { display: block; font-size: 22px; }
       .promise span { display: block; margin-top: 8px; color: var(--muted); font-size: 16px; }
 
