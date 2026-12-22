@@ -1,7 +1,6 @@
 import Script from 'next/script'
 import { ExtensionInstallTrigger, MacDownloadLink } from './download-actions'
 import { BrandLogo } from './brand-logo'
-import { LandingDemo } from './landing-promo'
 import { extensionUrl, macDownloadUrl } from './site'
 import guide from './extension-guide.module.css'
 
@@ -28,7 +27,6 @@ export default function Home() {
             <h1>딴 데로 샌 순간,<br /><em>포키</em>가 알려줄게요</h1>
             <div className="hero-actions">
               <MacDownloadLink className="btn btn-primary" href={macDownloadUrl} />
-              <a className="btn btn-ghost" href="#demo">짧은 데모 보기</a>
             </div>
             <p className="hero-note">Apple 실리콘(M1 이상) · macOS 14 이상</p>
             </div>
@@ -90,8 +88,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <LandingDemo />
 
       <section id="poki">
         <div className="wrap levels-grid">
