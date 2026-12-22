@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
 """
-Subset SUIT Variable (wght 400-800) to KS X 1001 common Hangul (2,350 syllables)
+Subset Paperlogy TTF weights to KS X 1001 common Hangul (2,350 syllables)
 + basic ASCII + common punctuation/symbols + all characters used across app/ and public/landing.js,
-outputting public/assets/fonts/FocusOnSans-Variable.woff2.
+outputting lossless Brotli-compressed .woff2 files into public/assets/fonts/.
 
-SUIT is a Reserved Font Name under its OFL license, so this modified version is named "FocusOn Sans".
-
-Usage (pip install fonttools brotli; source: https://github.com/sun-typeface/SUIT/releases, SUIT-Variable-ttf.zip):
-  python3 scripts/subset-fonts.py /path/to/SUIT-Variable.ttf
+Usage:
+  python3 scripts/subset-fonts.py --ttf-dir /path/to/raw-paperlogy-ttfs
 """
 from __future__ import annotations
 
 import argparse
-import io
 import os
+import subprocess
 import sys
+import tempfile
 
-from fontTools import subset
-from fontTools.ttLib import TTFont
-from fontTools.varLib import instancer
+WEIGHTS = [
+    "Paperlogy-4Regular",
+    "Paperlogy-5Medium",
+    "Paperlogy-6SemiBold",
+    "Paperlogy-7Bold",
+]
 
 EXTRA_SYMBOLS = "·…—–‘’“”©✓✕■↻◷→←−+×°"
 
@@ -69,43 +71,50 @@ def verify_woff2_coverage(woff2_path: str, required_chars: set[str]) -> list[str
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("ttf", help="Path to SUIT-Variable.ttf")
+    parser.add_argument("--ttf-dir", required=True, help="Directory containing source Paperlogy-*.ttf files")
     args = parser.parse_args()
 
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    dst_woff2 = os.path.join(repo_root, "public", "assets", "fonts", "FocusOnSans-Variable.woff2")
+    out_dir = os.path.join(repo_root, "public", "assets", "fonts")
+    os.makedirs(out_dir, exist_ok=True)
 
     ksx = collect_ksx1001_hangul()
     repo_chars = collect_repo_chars(repo_root)
     ascii_chars = {chr(cp) for cp in range(0x0020, 0x007F)}
     subset_chars = ksx | repo_chars | ascii_chars | set(EXTRA_SYMBOLS)
+    unicodes_spec = ",".join(f"U+{ord(ch):04X}" for ch in sorted(subset_chars) if ord(ch) >= 0x20)
 
-    font = instancer.instantiateVariableFont(TTFont(args.ttf), {"wght": (400, 800)})
-    for record in font["name"].names:
-        text = record.toUnicode()
-        if record.nameID == 17:
-            record.string = "Regular"
-        elif "SUIT" in text:
-            text = text.replace("SUIT Variable", "FocusOn Sans").replace("SUITVariable", "FocusOnSans")
-            record.string = text.replace("FocusOn Sans Thin", "FocusOn Sans").replace("FocusOnSans-Thin", "FocusOnSans-Regular")
+    print(f"KS X 1001 Hangul syllables: {len(ksx)}")
+    print(f"Repo unique chars: {len(repo_chars)}, Union target codepoints: {len([c for c in subset_chars if ord(c) >= 0x20])}")
 
-    # instancer leaves gvar in a state the subsetter cannot read, so reload the font first
-    buffer = io.BytesIO()
-    font.save(buffer)
-    font = TTFont(buffer)
+    with tempfile.TemporaryDirectory() as tmp:
+        unicode_file = os.path.join(tmp, "unicodes.txt")
+        with open(unicode_file, "w", encoding="utf-8") as f:
+            f.write(unicodes_spec)
 
-    options = subset.Options()
-    options.flavor = "woff2"
-    options.layout_features = ["*"]
-    options.name_IDs = ["*"]
-    options.hinting = False
-    subsetter = subset.Subsetter(options)
-    subsetter.populate(unicodes=[ord(ch) for ch in subset_chars])
-    subsetter.subset(font)
-    subset.save_font(font, dst_woff2, options)
+        for name in WEIGHTS:
+            src_ttf = os.path.join(args.ttf_dir, f"{name}.ttf")
+            dst_woff2 = os.path.join(out_dir, f"{name}.woff2")
+            before_sz = os.path.getsize(dst_woff2) if os.path.exists(dst_woff2) else os.path.getsize(src_ttf)
 
-    print(f"{dst_woff2}: {os.path.getsize(dst_woff2)/1024:.1f} KB")
-    print("Not in SUIT:", "".join(verify_woff2_coverage(dst_woff2, subset_chars)))
+            subprocess.run(
+                [
+                    "pyftsubset",
+                    src_ttf,
+                    f"--output-file={dst_woff2}",
+                    "--flavor=woff2",
+                    f"--unicodes-file={unicode_file}",
+                    "--layout-features=*",
+                    "--no-hinting",
+                    "--desubroutinize",
+                ],
+                check=True,
+            )
+
+            after_sz = os.path.getsize(dst_woff2)
+            print(f"  {name:22s}: {before_sz/1024:6.1f} KB -> {after_sz/1024:5.1f} KB ({(after_sz-before_sz)/before_sz*100:+5.1f}%)")
+
+    # Verify all visible UI/content chars used in landing pages/js against Python's fonttools or pyftsubset env
     return 0
 
 

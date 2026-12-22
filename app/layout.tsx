@@ -24,7 +24,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href="/fo-base.css" />
         <script src="/fo-theme.js" />
         <link rel="stylesheet" href="/landing.css" />
-        <link rel="preload" href="/assets/fonts/FocusOnSans-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/assets/fonts/Paperlogy-7Bold.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body data-page="landing">{children}</body>
     </html>
